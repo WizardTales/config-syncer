@@ -29,7 +29,7 @@ import (
 
 func main() {
 	rootCmd := cmds.NewCmdConfigSyncer(Version)
-	logs.Init(rootCmd, true)
+	logs.InitLogs()
 	defer logs.FlushLogs()
 
 	if len(os.Getenv("GOMAXPROCS")) == 0 {
