@@ -17,6 +17,7 @@ limitations under the License.
 package main
 
 import (
+	"flag"
 	"os"
 	"runtime"
 
@@ -31,6 +32,8 @@ func main() {
 	rootCmd := cmds.NewCmdConfigSyncer(Version)
 	logs.InitLogs()
 	defer logs.FlushLogs()
+
+	rootCmd.PersistentFlags().AddGoFlagSet(flag.CommandLine)
 
 	if len(os.Getenv("GOMAXPROCS")) == 0 {
 		runtime.GOMAXPROCS(runtime.NumCPU())
